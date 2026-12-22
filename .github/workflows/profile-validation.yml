@@ -21,19 +21,17 @@ jobs:
   build-live-iso:
     name: Build KDE live ISO
     runs-on: ubuntu-latest
-    container:
-      image: archlinux:latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Install Archiso
+      - name: Build inside privileged Arch Linux container
         run: |
-          pacman -Syu --noconfirm
-          pacman -S --needed --noconfirm archiso
-      - name: Build ASTRA OS ISO
-        run: |
-          mkdir -p /tmp/astra-work out
-          mkarchiso -v -w /tmp/astra-work -o out profiles/astra-minimal
+          mkdir -p out
+          docker run --privileged --rm \
+            -v "$GITHUB_WORKSPACE:/workspace" \
+            -w /workspace \
+            archlinux:latest \
+            bash -lc 'pacman -Syu --noconfirm && pacman -S --needed --noconfirm archiso && mkdir -p /tmp/astra-work /workspace/out && mkarchiso -v -w /tmp/astra-work -o /workspace/out /workspace/profiles/astra-minimal'
       - name: Upload ISO artifact
         uses: actions/upload-artifact@v4
         with:
@@ -41,3 +39,25 @@ jobs:
           path: out/*.iso
           if-no-files-found: error
           retention-days: 7
+
+  uefi-smoke-test:
+    name: UEFI virtual machine smoke test
+    runs-on: ubuntu-latest
+    needs: build-live-iso
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Download ISO artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: astra-os-live-x86_64
+          path: out
+      - name: Install QEMU and OVMF
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y qemu-system-x86 ovmf
+      - name: Boot ISO with UEFI firmware
+        run: |
+          ISO="$(find out -maxdepth 1 -name '*.iso' -print -quit)"
+          test -n "$ISO"
+          sudo bash scripts/test-iso-uefi.sh "$ISO"
