@@ -16,6 +16,7 @@ required_files=(
   "$OVERLAY/usr/lib/tmpfiles.d/astra-live.conf"
   "$OVERLAY/root/customize_airootfs.sh"
   "$OVERLAY/etc/systemd/system-preset/90-astra-live.preset"
+  "$OVERLAY/etc/mkinitcpio.conf.d/archiso.conf"
   "$ROOT/scripts/test-iso-uefi.sh"
   "$ROOT/docs/ARCHITECTURE.md"
   "$ROOT/docs/ROADMAP.md"
@@ -42,6 +43,7 @@ grep -Fqx 'networkmanager' "$PROFILE/packages.x86_64"
 grep -Fqx 'default 01-astra-linux.conf' "$PROFILE/efiboot/loader/loader.conf"
 grep -Fqx 'linux /%INSTALL_DIR%/boot/%ARCH%/vmlinuz-linux' "$PROFILE/efiboot/loader/entries/01-astra-linux.conf"
 grep -Fq 'systemd.unit=graphical.target' "$PROFILE/efiboot/loader/entries/01-astra-linux.conf"
+grep -Fqx 'HOOKS=(base udev microcode modconf memdisk archiso archiso_loop_mnt archiso_pxe_common archiso_pxe_nbd archiso_pxe_http archiso_pxe_nfs block filesystems keyboard)' "$OVERLAY/etc/mkinitcpio.conf.d/archiso.conf"
 grep -Fq 'console=ttyS0,115200n8' "$PROFILE/efiboot/loader/entries/01-astra-linux.conf"
 
 mapfile -t packages < <(sed 's/#.*//' "$PROFILE/packages.x86_64" | sed '/^[[:space:]]*$/d' | tr -d '[:space:]')
