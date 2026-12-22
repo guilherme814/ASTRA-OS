@@ -2,28 +2,28 @@
 
 **Um sistema operacional Linux baseado em Arch, leve, modular e altamente personalizável.**
 
-O ASTRA OS busca oferecer uma experiência moderna com identidade visual Liquid Glass, animações discretas e transparência opcional, sem sacrificar desempenho ou compatibilidade com computadores modestos.
+O ASTRA OS combina **KDE Plasma** com identidade visual Liquid Glass, animações discretas e transparência adaptativa, sem sacrificar desempenho em computadores modestos.
 
-> **Estado atual:** fundação inicial do projeto. Este repositório ainda não contém uma imagem ISO validada. Esta branch estabelece arquitetura, critérios técnicos e o primeiro perfil de construção.
+> **Estado atual:** fundação inicial em desenvolvimento. Ainda não há ISO validada nem instalação certificada em hardware físico.
 
-## Objetivos
-- Base Arch Linux, com componentes selecionáveis e atualizáveis.
-- Modo essencial de baixo consumo para hardware antigo.
-- Interface moderna e modular, com efeitos visuais que podem ser desligados.
-- Inicialização, instalação e recuperação documentadas.
-- Segurança por padrão, atualizações reproduzíveis e testes automatizados.
-- Suporte inicial x86_64; outras arquiteturas só serão anunciadas após validação.
+## Direção técnica
+- Base Arch Linux, alvo inicial x86_64/UEFI.
+- KDE Plasma como desktop oficial, com KWin Wayland.
+- Personalização ASTRA por temas, ícones, configurações e componentes Plasma — sem manter um fork do desktop.
+- Perfis Essential, Balanced e Glass para adaptar efeitos ao hardware.
+- Serviços e aplicativos modulares, segurança por padrão e atualizações rastreáveis.
 
 ## Estrutura
-- `docs/ARCHITECTURE.md`: arquitetura e decisões técnicas.
-- `docs/ROADMAP.md`: fases, critérios de aceite e prioridades.
-- `profiles/astra-minimal/`: primeiro perfil de construção com Archiso.
-
-## Desenvolvimento
-A branch `main` deve permanecer estável. Mudanças entram por branches de trabalho e pull requests.
+- `docs/ARCHITECTURE.md`: arquitetura e decisão KDE.
+- `docs/ROADMAP.md`: fases e critérios de aceite.
+- `profiles/astra-minimal/`: perfil Archiso inicial com desktop Plasma.
+- `scripts/validate-profile.sh`: verificações estruturais.
 
 ## Estado de validação
-Nenhuma ISO, instalação em hardware real ou compatibilidade ampla foi certificada ainda. O primeiro marco é validar o perfil em máquina virtual, automatizar verificações e só então produzir uma ISO de teste.
+O perfil e os pacotes ainda precisam ser verificados com a versão atual do Archiso e dos repositórios Arch. A ISO deverá ser construída e testada em máquina virtual antes de qualquer alegação de compatibilidade física.
+
+## Desenvolvimento
+A branch `main` permanece protegida de alterações diretas. O trabalho está em branch separada e será proposto por Pull Request.
 
 ## Licença
 A licença do projeto ainda será definida antes da primeira distribuição pública.
