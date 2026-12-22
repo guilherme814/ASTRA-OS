@@ -1,0 +1,12 @@
+[Unit]
+Description=ASTRA OS UEFI smoke-test success marker
+Requires=sddm.service
+After=graphical.target sddm.service
+Wants=graphical.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/sh -c '/usr/bin/systemctl is-active --quiet sddm.service && echo ASTRA_UEFI_SMOKE_OK >/dev/ttyS0'
+
+[Install]
+WantedBy=graphical.target
