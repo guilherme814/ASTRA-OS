@@ -1,11 +1,12 @@
-# ASTRA OS live desktop profile: KDE Plasma on Wayland
+# ASTRA OS live image: practical KDE Plasma Wayland desktop
 base
 linux
 linux-firmware
 amd-ucode
 intel-ucode
+mkinitcpio
+mkinitcpio-archiso
 arch-install-scripts
-archiso
 dosfstools
 e2fsprogs
 btrfs-progs
@@ -13,13 +14,11 @@ exfatprogs
 f2fs-tools
 git
 nano
+sudo
 networkmanager
 openssh
-sudo
-# KDE Plasma desktop
+# KDE Plasma desktop and session
 plasma-desktop
-plasma-nm
-plasma-pa
 plasma-workspace
 kwin
 sddm
@@ -27,15 +26,23 @@ dolphin
 konsole
 ark
 kate
-# Wayland and graphics integration
+plasma-nm
+plasma-pa
+# Wayland portals and graphics
 qt6-wayland
 xorg-xwayland
+xdg-desktop-portal
+xdg-desktop-portal-kde
 mesa
+vulkan-intel
+vulkan-radeon
 # Audio
 pipewire
 pipewire-alsa
 pipewire-pulse
 wireplumber
-# Fonts and theme baseline
+alsa-utils
+# Firmware, fonts and basic utilities
+sof-firmware
 noto-fonts
 noto-fonts-emoji
