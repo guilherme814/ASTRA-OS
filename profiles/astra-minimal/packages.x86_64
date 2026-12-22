@@ -1,4 +1,4 @@
-# Minimal live environment. Keep this list intentionally small.
+# ASTRA OS live desktop profile: KDE Plasma on Wayland
 base
 linux
 linux-firmware
@@ -16,3 +16,26 @@ nano
 networkmanager
 openssh
 sudo
+# KDE Plasma desktop
+plasma-desktop
+plasma-nm
+plasma-pa
+plasma-workspace
+kwin
+sddm
+dolphin
+konsole
+ark
+kate
+# Wayland and graphics integration
+qt6-wayland
+xorg-xwayland
+mesa
+# Audio
+pipewire
+pipewire-alsa
+pipewire-pulse
+wireplumber
+# Fonts and theme baseline
+noto-fonts
+noto-fonts-emoji
