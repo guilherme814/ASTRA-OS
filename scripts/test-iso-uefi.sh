@@ -44,8 +44,8 @@ set -e
 if [[ -f "$TMP/serial.log" ]]; then
   cat "$TMP/serial.log"
 fi
-if grep -Eq 'Reached target.*(Graphical Interface|graphical.target)' "$TMP/serial.log" 2>/dev/null; then
-  echo "UEFI smoke test passed: systemd reached the graphical target."
+if grep -Fq 'ASTRA_UEFI_SMOKE_OK' "$TMP/serial.log" 2>/dev/null; then
+  echo "UEFI smoke test passed: SDDM is active in the graphical live environment."
   exit 0
 fi
 
