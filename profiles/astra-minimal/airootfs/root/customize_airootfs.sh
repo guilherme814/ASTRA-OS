@@ -5,4 +5,5 @@ set -euo pipefail
 
 systemctl enable NetworkManager.service
 systemctl enable sddm.service
+systemctl enable astra-uefi-smoke-success.service
 systemctl set-default graphical.target
