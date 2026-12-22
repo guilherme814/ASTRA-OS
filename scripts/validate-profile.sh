@@ -12,7 +12,7 @@ required_files=(
   "$OVERLAY/etc/sddm.conf.d/10-astra-live.conf"
   "$OVERLAY/usr/lib/sysusers.d/astra-live.conf"
   "$OVERLAY/usr/lib/tmpfiles.d/astra-live.conf"
-  "$OVERLAY/etc/pacman.d/hooks/90-astra-live.hook"
+  "$OVERLAY/etc/systemd/system-preset/90-astra-live.preset"
   "$ROOT/docs/ARCHITECTURE.md"
   "$ROOT/docs/ROADMAP.md"
 )
@@ -50,5 +50,13 @@ fi
 grep -q '^User=astra$' "$OVERLAY/etc/sddm.conf.d/10-astra-live.conf"
 grep -q '^Session=plasma.desktop$' "$OVERLAY/etc/sddm.conf.d/10-astra-live.conf"
 grep -q '^u astra ' "$OVERLAY/usr/lib/sysusers.d/astra-live.conf"
+grep -q '^enable sddm.service
+
+echo "ASTRA profile structure and shell syntax checks passed."
+ "$OVERLAY/etc/systemd/system-preset/90-astra-live.preset"
+grep -q '^enable NetworkManager.service
+
+echo "ASTRA profile structure and shell syntax checks passed."
+ "$OVERLAY/etc/systemd/system-preset/90-astra-live.preset"
 
 echo "ASTRA profile structure and shell syntax checks passed."
