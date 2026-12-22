@@ -1,0 +1,18 @@
+# Minimal live environment. Keep this list intentionally small.
+base
+linux
+linux-firmware
+amd-ucode
+intel-ucode
+arch-install-scripts
+archiso
+dosfstools
+e2fsprogs
+btrfs-progs
+exfatprogs
+f2fs-tools
+git
+nano
+networkmanager
+openssh
+sudo
