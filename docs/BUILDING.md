@@ -28,7 +28,7 @@ An artifact is evidence that the image was assembled, not that it boots correctl
 
 - SDDM automatically starts the `astra` user session.
 - The live user is created by systemd-sysusers and is not given a reusable password.
-- NetworkManager and SDDM are enabled through systemd presets.
+- NetworkManager and SDDM are enabled in the image customization hook; the current Archiso release still supports this hook but marks it deprecated. Keep it minimal and migrate when Archiso provides a supported replacement.
 - The image is temporary; do not use it to store important files.
 - SSH is included for troubleshooting tools but its service is not enabled by default.
 
