@@ -1,0 +1,18 @@
+name: ASTRA profile validation
+
+on:
+  push:
+    branches: ["main", "feat/**"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Validate minimal profile structure
+        run: bash scripts/validate-profile.sh
