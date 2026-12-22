@@ -1,14 +1,15 @@
 #!/usr/bin/env bash
-# Initial ASTRA OS Archiso profile. Validate against the installed archiso version.
+# ASTRA OS Archiso profile. Keep this aligned with the current archiso release.
+# shellcheck disable=SC2034
 iso_name="astra"
-iso_label="ASTRA_$(date +%Y%m)"
+iso_label="ASTRA_$(date --date="@${SOURCE_DATE_EPOCH:-$(date +%s)}" +%Y%m)"
 iso_publisher="ASTRA OS"
 iso_application="ASTRA OS Live Environment"
 iso_version="0.1.0-dev"
 install_dir="astra"
 buildmodes=('iso')
-bootmodes=('uefi-x64.systemd-boot.esp')
-arch="x86_64"
+bootmodes=('uefi.systemd-boot')
 pacman_conf="pacman.conf"
 airootfs_image_type="squashfs"
+airootfs_image_tool_options=('-comp' 'zstd' '-b' '1M')
 file_permissions=()
