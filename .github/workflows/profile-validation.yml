@@ -1,4 +1,4 @@
-name: ASTRA profile validation
+name: ASTRA OS validation and ISO build
 
 on:
   push:
@@ -9,10 +9,35 @@ permissions:
   contents: read
 
 jobs:
-  validate:
+  profile-validation:
+    name: Profile structure and shell checks
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Validate minimal profile structure
+      - name: Validate profile
         run: bash scripts/validate-profile.sh
+
+  build-live-iso:
+    name: Build KDE live ISO
+    runs-on: ubuntu-latest
+    container:
+      image: archlinux:latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Install Archiso
+        run: |
+          pacman -Syu --noconfirm
+          pacman -S --needed --noconfirm archiso
+      - name: Build ASTRA OS ISO
+        run: |
+          mkdir -p /tmp/astra-work out
+          mkarchiso -v -w /tmp/astra-work -o out profiles/astra-minimal
+      - name: Upload ISO artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: astra-os-live-x86_64
+          path: out/*.iso
+          if-no-files-found: error
+          retention-days: 7
