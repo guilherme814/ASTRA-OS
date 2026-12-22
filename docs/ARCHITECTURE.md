@@ -12,13 +12,13 @@
 
 | Camada | Responsabilidade | Diretriz |
 |---|---|---|
-| Boot | UEFI e carregamento do kernel | systemd-boot no primeiro alvo UEFI |
-| Kernel | Hardware, processos e memória | Kernel Arch; avaliar LTS como opção |
+| Boot | UEFI e carregamento do kernel | systemd-boot; alvo inicial x86_64 |
+| Kernel | Hardware, processos e memória | Kernel Arch; avaliar LTS após testes |
 | Base | systemd, pacman e utilitários | Conjunto mínimo de pacotes |
-| Hardware | Rede, áudio, gráficos e energia | Serviços ativados conforme necessidade |
-| Sessão | Wayland e compositor | KDE Plasma com KWin Wayland |
-| Desktop | Painel, launcher, notificações e configurações | KDE Plasma customizado com identidade ASTRA |
-| Apps | Arquivos, terminal e navegador | Dolphin, Konsole e seleção modular |
+| Hardware | Rede, áudio, gráficos e energia | NetworkManager, PipeWire e drivers livres |
+| Sessão | Login e compositor | SDDM e KDE Plasma com KWin Wayland |
+| Desktop | Painel, launcher, notificações e configurações | Plasma customizado com identidade ASTRA |
+| Apps | Arquivos, terminal e utilitários | Dolphin, Konsole e seleção modular |
 | Gestão | Atualização, recuperação e diagnóstico | Ferramentas auditáveis |
 
 ## Decisão de desktop: KDE Plasma
@@ -42,17 +42,23 @@ Não será mantido um fork do Plasma inicialmente. Personalizações devem ser d
 
 A interface deve continuar legível com efeitos desligados, escala ampliada e navegação por teclado. O perfil visual não deve alterar serviços críticos nem comprometer acessibilidade.
 
+## Primeira mídia live
+
+O primeiro marco não é uma instalação no disco: é uma mídia live descartável, inicializada por UEFI. O perfil atual usa SDDM para abrir a sessão Plasma Wayland com um usuário temporário sem senha reutilizável e sem privilégios administrativos por padrão. NetworkManager e SDDM são habilitados por presets do systemd.
+
+A mídia live serve para validar boot, sessão, rede, áudio e armazenamento. Ela não deve ser usada como sistema de produção nem ser anunciada como compatível com todo hardware.
+
 ## Hardware
 - Alvo inicial: x86_64 com UEFI.
 - BIOS legado, ARM e drivers específicos ficam fora do primeiro marco.
 - Detectar memória, GPU, armazenamento e firmware; recomendar perfil sem prometer suporte universal.
 - Drivers proprietários opcionais e documentados.
-- Plasma Wayland será o caminho principal; manter sessão X11 apenas se a disponibilidade dos pacotes e a compatibilidade exigirem.
+- Plasma Wayland será o caminho principal; avaliar sessão X11 apenas se a disponibilidade dos pacotes e a compatibilidade exigirem.
 
 ## Segurança e atualizações
 - Atualizações via pacman e repositórios assinados.
 - Nenhum script remoto executado sem validação.
-- Serviços de rede mínimos e firewall configurável.
+- Serviços de rede mínimos; SSH não é habilitado por padrão na mídia live.
 - Logs locais e ferramentas de diagnóstico transparentes.
 - Backup e recuperação documentados antes de atualizações grandes.
 
@@ -61,6 +67,7 @@ A interface deve continuar legível com efeitos desligados, escala ampliada e na
 astra-os/
 ├── docs/
 ├── profiles/astra-minimal/
+│   └── airootfs/
 ├── packages/{base,desktop,optional}/
 ├── branding/
 ├── scripts/
@@ -71,8 +78,8 @@ astra-os/
 Expandir a estrutura quando houver código real para cada módulo; evitar abstrações prematuras.
 
 ## Decisões abertas
-- Conjunto exato de componentes Plasma e política de versões.
 - Instalador gráfico e particionamento.
 - Kernel LTS e drivers.
 - Política de atualização e rollback.
+- Perfis visuais implementados e detecção de hardware.
 - Licença e política de contribuição.
