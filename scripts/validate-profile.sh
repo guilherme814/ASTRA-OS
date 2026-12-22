@@ -3,21 +3,39 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 PROFILE="$ROOT/profiles/astra-minimal"
+OVERLAY="$PROFILE/airootfs"
 
-test -s "$PROFILE/profiledef.sh"
-test -s "$PROFILE/packages.x86_64"
-test -s "$PROFILE/pacman.conf"
-test -s "$ROOT/docs/ARCHITECTURE.md"
-test -s "$ROOT/docs/ROADMAP.md"
+required_files=(
+  "$PROFILE/profiledef.sh"
+  "$PROFILE/packages.x86_64"
+  "$PROFILE/pacman.conf"
+  "$OVERLAY/etc/sddm.conf.d/10-astra-live.conf"
+  "$OVERLAY/usr/lib/sysusers.d/astra-live.conf"
+  "$OVERLAY/usr/lib/tmpfiles.d/astra-live.conf"
+  "$OVERLAY/etc/pacman.d/hooks/90-astra-live.hook"
+  "$ROOT/docs/ARCHITECTURE.md"
+  "$ROOT/docs/ROADMAP.md"
+)
+for file in "${required_files[@]}"; do
+  if [[ ! -s "$file" ]]; then
+    echo "Missing required profile file: $file" >&2
+    exit 1
+  fi
+done
 
 bash -n "$PROFILE/profiledef.sh"
+while IFS= read -r -d '' script; do
+  bash -n "$script"
+done < <(find "$ROOT/scripts" -type f -name '*.sh' -print0)
 
-grep -q '^arch="x86_64"$' "$PROFILE/profiledef.sh"
-grep -q "^bootmodes=('uefi-x64.systemd-boot.esp')$" "$PROFILE/profiledef.sh"
-grep -q '^\[core\]$' "$PROFILE/pacman.conf"
-grep -q '^\[extra\]$' "$PROFILE/pacman.conf"
+grep -q "^iso_name=\"astra\"$" "$PROFILE/profiledef.sh"
+grep -q "^bootmodes=('uefi.systemd-boot')$" "$PROFILE/profiledef.sh"
+grep -q '^[core]$' "$PROFILE/pacman.conf"
+grep -q '^[extra]$' "$PROFILE/pacman.conf"
+grep -q '^plasma-desktop$' "$PROFILE/packages.x86_64"
+grep -q '^sddm$' "$PROFILE/packages.x86_64"
+grep -q '^networkmanager$' "$PROFILE/packages.x86_64"
 
-# Reject blank package names, comments are allowed, duplicates are not.
 mapfile -t packages < <(sed 's/#.*//' "$PROFILE/packages.x86_64" | sed '/^[[:space:]]*$/d' | tr -d '[:space:]')
 if (("${#packages[@]}" == 0)); then
   echo "No packages declared" >&2
@@ -29,4 +47,8 @@ if [[ -n "$duplicates" ]]; then
   exit 1
 fi
 
-echo "ASTRA minimal profile structure checks passed."
+grep -q '^User=astra$' "$OVERLAY/etc/sddm.conf.d/10-astra-live.conf"
+grep -q '^Session=plasma.desktop$' "$OVERLAY/etc/sddm.conf.d/10-astra-live.conf"
+grep -q '^u astra ' "$OVERLAY/usr/lib/sysusers.d/astra-live.conf"
+
+echo "ASTRA profile structure and shell syntax checks passed."
