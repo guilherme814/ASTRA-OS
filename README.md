@@ -10,7 +10,7 @@ O ASTRA OS combina **KDE Plasma sobre Wayland** com identidade visual Liquid Gla
 - Base Arch Linux, alvo inicial x86_64/UEFI.
 - KDE Plasma com KWin Wayland e SDDM.
 - Sessão live temporária com usuário sem privilégios administrativos.
-- NetworkManager e SDDM ativados no ambiente live.
+- NetworkManager e SDDM ativados durante a personalização da imagem live.
 - Personalização ASTRA por temas, ícones e configurações — sem manter um fork do Plasma.
 - Perfis planejados: Essential, Balanced e Glass.
 - Serviços modulares, atualizações assinadas e segurança por padrão.
