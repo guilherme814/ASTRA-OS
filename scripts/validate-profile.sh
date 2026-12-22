@@ -14,6 +14,7 @@ required_files=(
   "$OVERLAY/etc/sddm.conf.d/10-astra-live.conf"
   "$OVERLAY/usr/lib/sysusers.d/astra-live.conf"
   "$OVERLAY/usr/lib/tmpfiles.d/astra-live.conf"
+  "$OVERLAY/root/customize_airootfs.sh"
   "$OVERLAY/etc/systemd/system-preset/90-astra-live.preset"
   "$ROOT/docs/ARCHITECTURE.md"
   "$ROOT/docs/ROADMAP.md"
@@ -54,6 +55,9 @@ fi
 grep -Fqx 'User=astra' "$OVERLAY/etc/sddm.conf.d/10-astra-live.conf"
 grep -Fqx 'Session=plasma.desktop' "$OVERLAY/etc/sddm.conf.d/10-astra-live.conf"
 grep -q '^u astra ' "$OVERLAY/usr/lib/sysusers.d/astra-live.conf"
+grep -Fqx 'systemctl enable sddm.service' "$OVERLAY/root/customize_airootfs.sh"
+grep -Fqx 'systemctl enable NetworkManager.service' "$OVERLAY/root/customize_airootfs.sh"
+grep -Fqx 'systemctl set-default graphical.target' "$OVERLAY/root/customize_airootfs.sh"
 grep -Fqx 'enable sddm.service' "$OVERLAY/etc/systemd/system-preset/90-astra-live.preset"
 grep -Fqx 'enable NetworkManager.service' "$OVERLAY/etc/systemd/system-preset/90-astra-live.preset"
 
