@@ -6,7 +6,7 @@ Wants=graphical.target
 
 [Service]
 Type=oneshot
-ExecStart=/usr/bin/sh -c '/usr/bin/systemctl is-active --quiet sddm.service && echo ASTRA_UEFI_SMOKE_OK >/dev/ttyS0'
+ExecStart=/usr/bin/sh -c '/usr/bin/systemctl is-active --quiet sddm.service && /usr/bin/systemctl is-active --quiet NetworkManager.service && echo ASTRA_UEFI_SMOKE_OK >/dev/ttyS0'
 
 [Install]
 WantedBy=graphical.target
