@@ -4,7 +4,7 @@
 
 O ASTRA OS combina **KDE Plasma sobre Wayland** com identidade visual Liquid Glass, transparência adaptativa e perfis de desempenho para equilibrar aparência e fluidez.
 
-> **Estado atual:** protótipo de mídia live em desenvolvimento. O perfil Archiso e a automação de build estão preparados, mas a ISO ainda precisa ser construída e inicializada em uma VM antes de ser considerada testável.
+> **Estado atual:** protótipo de mídia live em desenvolvimento. A build da ISO e o smoke test de boot UEFI em QEMU/OVMF passaram no CI. Login efetivo no Plasma/Wayland, conectividade ponta a ponta, áudio, armazenamento, reinício/desligamento e hardware físico ainda não foram validados.
 
 ## Direção técnica
 - Base Arch Linux, alvo inicial x86_64/UEFI.
@@ -25,7 +25,7 @@ O ASTRA OS combina **KDE Plasma sobre Wayland** com identidade visual Liquid Gla
 - `scripts/build-iso.sh`: construção local usando Archiso.
 
 ## Validação
-O workflow do GitHub Actions foi configurado para executar verificações e tentar construir a ISO em um ambiente Arch Linux limpo, publicando o resultado como artefato temporário. A construção e o boot ainda precisam ser confirmados; não há alegação de compatibilidade com hardware físico.
+O GitHub Actions executa validação estrutural, constrói a ISO em um container Arch Linux, publica o artefato e verifica o checksum antes do boot UEFI em QEMU/OVMF. O smoke test atual confirma o alvo gráfico do systemd e que o serviço SDDM está ativo; não comprova que um usuário entrou numa sessão Plasma/Wayland. Consulte `docs/TESTING.md` para os critérios ainda pendentes. Não há alegação de compatibilidade com hardware físico.
 
 ## Desenvolvimento
 O trabalho ocorre na branch `feat/astra-os-foundation` e no Pull Request #1. A branch `main` não foi alterada diretamente.
