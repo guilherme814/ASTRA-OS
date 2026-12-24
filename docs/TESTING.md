@@ -6,7 +6,8 @@
 - [ ] Shell syntax for all project scripts.
 - [ ] Duplicate package detection.
 - [ ] Archiso package resolution and complete ISO build.
-- [x] Artifact checksum generated and verified after download in CI.\n- [ ] Record ISO file size and SHA-256 in the PR evidence.
+- [x] Artifact checksum generated and verified after download in CI.
+- [ ] Record ISO file size and SHA-256 in the PR evidence.
 
 ## UEFI virtual-machine smoke test
 
@@ -20,7 +21,13 @@ After an ISO artifact exists, boot it in a disposable UEFI VM and verify:
 6. Dolphin can inspect a temporary filesystem and removable-media support is present.
 7. Suspend, reboot and shutdown behavior are recorded; do not assume VM results imply laptop support.
 
-## Current verified CI evidence\n\n- Build and profile-validation jobs passed for branch head `79836df87bc72d14144f595c1b2630b795977270` (run `51278033914`).\n- QEMU/OVMF reached `graphical.target`; serial log contains `ASTRA_UEFI_SMOKE_OK`; SDDM and NetworkManager services were active.\n- The smoke test did not validate a logged-in Plasma desktop, end-to-end DHCP/DNS, audio playback, disk I/O, reboot or shutdown.\n\n## Hardware test matrix
+## Current verified CI evidence
+
+- Build and profile-validation jobs passed for branch head `79836df87bc72d14144f595c1b2630b795977270` (run `51278033914`).
+- QEMU/OVMF reached `graphical.target`; serial log contains `ASTRA_UEFI_SMOKE_OK`; SDDM and NetworkManager services were active.
+- The smoke test did not validate a logged-in Plasma desktop, end-to-end DHCP/DNS, audio playback, disk I/O, reboot or shutdown.
+
+## Hardware test matrix
 
 Record exact CPU, GPU, RAM, firmware mode, display resolution, boot time, idle RAM, graphics driver, network chipset and any failures. Test at least one Intel GPU, one AMD GPU and one older low-memory machine before publishing hardware requirements.
 
