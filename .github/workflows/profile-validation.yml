@@ -33,7 +33,7 @@ jobs:
             archlinux:latest \
             bash -lc 'pacman -Syu --noconfirm && pacman -S --needed --noconfirm archiso && mkdir -p /tmp/astra-work /workspace/out && mkarchiso -v -w /tmp/astra-work -o /workspace/out /workspace/profiles/astra-minimal'
       - name: Generate ISO checksum
-        run: sha256sum out/*.iso > out/SHA256SUMS
+        run: (cd out && sha256sum *.iso > SHA256SUMS)
       - name: Upload ISO artifact
         uses: actions/upload-artifact@v4
         with:
