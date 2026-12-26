@@ -1,12 +1,12 @@
 [Unit]
-Description=ASTRA OS UEFI smoke-test success marker
+Description=ASTRA OS UEFI and Plasma Wayland session smoke-test marker
 Requires=sddm.service
 After=sddm.service
 Wants=graphical.target
 
 [Service]
 Type=oneshot
-ExecStart=/usr/bin/sh -c '/usr/bin/systemctl is-active --quiet sddm.service && /usr/bin/systemctl is-active --quiet NetworkManager.service && echo ASTRA_UEFI_SMOKE_OK >/dev/ttyS0'
+ExecStart=/usr/bin/sh -c 'for i in $(/usr/bin/seq 1 120); do if [ -s /run/astra-session-ready ]; then /usr/bin/systemctl is-active --quiet sddm.service && /usr/bin/systemctl is-active --quiet NetworkManager.service && /usr/bin/cat /run/astra-session-ready >/dev/ttyS0 && echo ASTRA_UEFI_SMOKE_OK >/dev/ttyS0 && exit 0; fi; /usr/bin/sleep 1; done; echo ASTRA_PLASMA_WAYLAND_TIMEOUT >/dev/ttyS0; exit 1'
 
 [Install]
 WantedBy=graphical.target
