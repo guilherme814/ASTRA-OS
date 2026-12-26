@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Runs from Plasma's XDG autostart only after the user session is created.
+[[ "${XDG_SESSION_TYPE:-}" == "wayland" ]]
+[[ -n "${WAYLAND_DISPLAY:-}" ]]
+[[ -n "${KDE_SESSION_VERSION:-}" ]]
+
+printf 'ASTRA_PLASMA_WAYLAND_OK session=%s display=%s plasma=%s user=%s\n' \
+  "$XDG_SESSION_TYPE" "$WAYLAND_DISPLAY" "$KDE_SESSION_VERSION" "$USER" \
+  > /run/astra-session-ready
