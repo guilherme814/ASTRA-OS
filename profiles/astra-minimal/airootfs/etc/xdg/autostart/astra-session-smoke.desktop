@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=ASTRA session smoke test
+Comment=Report successful Plasma Wayland user-session startup to the VM test
+Exec=/usr/local/bin/astra-session-smoke
+Terminal=false
+NoDisplay=true
+X-KDE-autostart-phase=1
