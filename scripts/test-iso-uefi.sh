@@ -44,8 +44,8 @@ set -e
 if [[ -f "$TMP/serial.log" ]]; then
   cat "$TMP/serial.log"
 fi
-if grep -Fq 'ASTRA_UEFI_SMOKE_OK' "$TMP/serial.log" 2>/dev/null; then
-  echo "UEFI smoke test passed: SDDM is active in the graphical live environment."
+if grep -Fq 'ASTRA_PLASMA_WAYLAND_OK' "$TMP/serial.log" 2>/dev/null && grep -Fq 'ASTRA_UEFI_SMOKE_OK' "$TMP/serial.log" 2>/dev/null; then
+  echo "UEFI smoke test passed: an authenticated Plasma Wayland user session is active."
   exit 0
 fi
 
