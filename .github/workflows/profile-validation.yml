@@ -1,0 +1,69 @@
+name: ASTRA OS validation and ISO build
+
+on:
+  push:
+    branches: ["main", "feat/**"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  profile-validation:
+    name: Profile structure and shell checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Validate profile
+        run: bash scripts/validate-profile.sh
+
+  build-live-iso:
+    name: Build KDE live ISO
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Build inside privileged Arch Linux container
+        run: |
+          mkdir -p out
+          docker run --privileged --rm \
+            -v "$GITHUB_WORKSPACE:/workspace" \
+            -w /workspace \
+            archlinux:latest \
+            bash -lc 'pacman -Syu --noconfirm && pacman -S --needed --noconfirm archiso && mkdir -p /tmp/astra-work /workspace/out && mkarchiso -v -w /tmp/astra-work -o /workspace/out /workspace/profiles/astra-minimal'
+      - name: Generate ISO checksum
+        run: (cd out && sha256sum *.iso > SHA256SUMS)
+      - name: Upload ISO artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: astra-os-live-x86_64
+          path: |
+            out/*.iso
+            out/SHA256SUMS
+          if-no-files-found: error
+          retention-days: 7
+
+  uefi-smoke-test:
+    name: UEFI virtual machine smoke test
+    runs-on: ubuntu-latest
+    needs: build-live-iso
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Download ISO artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: astra-os-live-x86_64
+          path: out
+      - name: Install QEMU and OVMF
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y qemu-system-x86 ovmf
+      - name: Verify downloaded ISO checksum
+        run: cd out && sha256sum --check SHA256SUMS
+      - name: Boot ISO with UEFI firmware
+        run: |
+          ISO="$(find out -maxdepth 1 -name '*.iso' -print -quit)"
+          test -n "$ISO"
+          sudo bash scripts/test-iso-uefi.sh "$ISO"
